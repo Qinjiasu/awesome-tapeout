@@ -5,7 +5,7 @@
 //   node listen.mjs                     # 打印自己的地址并开始收 / print your address and listen
 //   node listen.mjs --allow <机器人地址>  # 先批准机器人（只要一次）/ allow the bot first (once)
 import { updateSenders, listSenders, subscribeNotices, isSelfAccount } from '@taperelay/client';
-import { loadOrCreateIdentity, ensurePublishedKey, nowSec } from './lib/identity.mjs';
+import { loadOrCreateIdentity, ensurePublishedKey, nowSec, normalizeAddress } from './lib/identity.mjs';
 
 const DATA = process.env.DATA_DIR || '.data';
 const id = loadOrCreateIdentity(`${DATA}/listener-identity.json`);
@@ -14,7 +14,7 @@ console.log(`我的地址 / my address:\n  ${id.account}\n（把它加进机器�
 
 const i = process.argv.indexOf('--allow');
 if (i > 0) {
-  const who = process.argv[i + 1];
+  const who = normalizeAddress(process.argv[i + 1]);
   if (!isSelfAccount(who)) { console.error('--allow 后面要跟 key:0x…@host:port 形式的地址'); process.exit(2); }
   await updateSenders(fetch, id.auth, { allow: [who], now: nowSec() });
   console.log(`✓ 已批准 / allowed ${who}`);

@@ -13,6 +13,12 @@ import {
 export const DEFAULT_HOST = process.env.TAPERELAY_HOST || 'relay1.taperelay.com:4246';
 export const nowSec = () => Math.floor(Date.now() / 1000);
 
+/** 漏写 key: 前缀时自动补上，地址统一小写。Add a missing "key:" prefix and lowercase the address. */
+export const normalizeAddress = (s) => {
+  const t = String(s ?? '').trim().toLowerCase();
+  return /^0x[0-9a-f]{40}@/.test(t) ? `key:${t}` : t;
+};
+
 /** 读身份文件；没有就新建一个（文件只给自己读写）。Load the identity file, or create it. */
 export function loadOrCreateIdentity(file, { host = DEFAULT_HOST } = {}) {
   if (existsSync(file)) {

@@ -7,7 +7,7 @@
 //   node bot.mjs watch                  # 开始盯链 / start watching (config in .env, subscribers in subscribers.txt)
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { isSelfAccount } from '@taperelay/client';
-import { loadOrCreateIdentity, ensurePublishedKey } from './lib/identity.mjs';
+import { loadOrCreateIdentity, ensurePublishedKey, normalizeAddress } from './lib/identity.mjs';
 import { sendText, createKeyCache } from './lib/notify.mjs';
 import { createRpc, watchLogs, formatLog, TRANSFER_TOPIC, XLAYER_RPCS } from './lib/chain.mjs';
 
@@ -26,7 +26,7 @@ async function boot() {
 
 function readSubscribers() {
   if (!existsSync(SUBS_FILE)) return [];
-  const list = readFileSync(SUBS_FILE, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#'));
+  const list = readFileSync(SUBS_FILE, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#')).map(normalizeAddress);
   const bad = list.filter((s) => !isSelfAccount(s));
   if (bad.length) console.warn(`⚠ 跳过写法不对的地址 / skipping malformed addresses: ${bad.join(', ')}`);
   return list.filter((s) => isSelfAccount(s));
@@ -50,7 +50,8 @@ if (cmd === 'whoami') {
   const id = await boot();
   console.log(`\n机器人地址 / bot address:\n  ${id.account}\n\n订阅者要先批准这个地址才收得到：node listen.mjs --allow ${id.account}`);
 } else if (cmd === 'send') {
-  const [to, ...rest] = args;
+  const [rawTo, ...rest] = args;
+  const to = rawTo && normalizeAddress(rawTo);
   if (!to || !rest.length) { console.error('用法 / usage: node bot.mjs send <key:0x…@host:port> "text"'); process.exit(2); }
   const id = await boot();
   const r = await sendText(id, to, rest.join(' '));

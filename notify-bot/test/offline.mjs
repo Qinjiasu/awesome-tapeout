@@ -5,7 +5,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openSelfNotice, verifySelfNotice } from '@taperelay/client';
-import { loadOrCreateIdentity } from '../lib/identity.mjs';
+import { loadOrCreateIdentity, normalizeAddress } from '../lib/identity.mjs';
 import { buildNotice, clip, MAX_TEXT_BYTES } from '../lib/notify.mjs';
 import { formatLog, TRANSFER_TOPIC } from '../lib/chain.mjs';
 
@@ -67,5 +67,10 @@ const s = formatLog({
 assert.match(s, /Block: 16/);
 assert.match(s, /Amount \(raw\): 1000000000000000000/);
 ok('log formatting');
+
+// 9. 漏写 key: 自动补上 / missing key: prefix is added
+assert.equal(normalizeAddress('0xAB' + 'c'.repeat(38) + '@relay1.taperelay.com:4246'), 'key:0xab' + 'c'.repeat(38) + '@relay1.taperelay.com:4246');
+assert.equal(normalizeAddress(bot.account), bot.account);
+ok('address normalization');
 
 console.log(`\n全部通过 / all ${n} checks passed`);
