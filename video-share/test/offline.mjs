@@ -30,7 +30,9 @@ async function fakeNode(plan) {
 
 // 1. moov 在末尾的 MP4，挪到开头 / moov at the end gets moved to the front
 const mp4 = new Uint8Array(readFileSync(new URL('./fixtures/moov-at-end.mp4', import.meta.url)));
-assert.deepEqual(topBoxes(mp4), ['ftyp', 'free', 'mdat', 'moov']);
+// 只看 moov 和 mdat 的先后：系统或软件可能往文件里加别的盒子（例如 C2PA 内容凭证的 uuid）
+// Only the moov/mdat order matters; tools may insert other boxes (e.g. a C2PA uuid box)
+assert.ok(topBoxes(mp4).indexOf('moov') > topBoxes(mp4).indexOf('mdat'));
 const v = await prepareVideo(mp4, { name: 'clip.mp4', circuit, selfKey });
 assert.equal(v.moved, true);
 assert.ok(topBoxes(v.data).indexOf('moov') < topBoxes(v.data).indexOf('mdat'));
