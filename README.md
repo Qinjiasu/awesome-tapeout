@@ -10,6 +10,10 @@ Open-source, runnable, reusable examples for [TapeRelay](https://taperelay.com).
 | [**video-share**](./video-share) | 加密视频分享，打开链接边下边播、可拖动 / Encrypted video sharing that streams with seeking in any browser | ✅ 需要 / Yes | 分块加密、faststart、多节点上传、分享链接、`mountPlayer` / chunked encryption, faststart, multi-node upload, share links, `mountPlayer` |
 | [**pointer-status**](./pointer-status) | 地址不变、内容可更新的状态页，附网页 / Fixed-address, updatable status page with web viewer | ✅ 需要 / Yes | 签名指针、TapeStore 上传、链上持有人核对 / signed pointers, TapeStore upload, on-chain holder check |
 
+三个示例都已在 TapeRelay 测试网络（X Layer 主网，2026-12-03）上实际跑通：加密通知收发、指针发布与更新、视频上传到 3 台节点并在浏览器里边下边播。
+
+All three examples were run end-to-end against the live TapeRelay network on X Layer mainnet (2026-12-03).
+
 ## 环境 / Requirements
 
 - Node.js ≥ 22.12

@@ -54,9 +54,9 @@ console.log(`✓ 加密完成 / encrypted（${contentType}${moved ? '，目录�
 // Upload to several operators in parallel; only missing objects are sent, so a rerun resumes
 const servers = info.primary.slice(0, 3);
 const progress = new Map();
-let last = 0;
+let last = 0, quiet = false;
 const show = (force = false) => {
-  if (!force && Date.now() - last < 300) return;
+  if (quiet || (!force && Date.now() - last < 300)) return;
   last = Date.now();
   const parts = servers.map((s) => { const p = progress.get(s); return `${s.split('.')[0]} ${p ? Math.floor((p.done / p.total) * 100) : 0}%`; });
   process.stdout.write(`\r⬆ ${parts.join('  ')}   `);
@@ -65,6 +65,7 @@ const r = await uploadToServers(createClient(), servers, developerKeyAuth(devKey
   plan, onProgress: ({ server, done, total }) => { progress.set(server, { done, total }); show(); },
 });
 show(true);
+quiet = true;                                                   // 之后后台补传不再刷进度行 / stop redrawing after this
 process.stdout.write('\n');
 if (!r.stored) {
   console.error(`✗ ${r.message}`);
