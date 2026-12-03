@@ -1,0 +1,3 @@
+# 复制成 subscribers.txt，一行一个订阅者地址（listen.mjs 启动时会打印）
+# Copy to subscribers.txt, one subscriber address per line (listen.mjs prints it)
+# key:0x0123456789abcdef0123456789abcdef01234567@relay1.taperelay.com:4246

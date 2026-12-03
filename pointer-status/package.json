@@ -1,0 +1,19 @@
+{
+  "name": "taperelay-pointer-status",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A status page / changelog / homepage with a fixed address and updatable content, using TapeRelay signed pointers.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "publish:status": "node --env-file-if-exists=.env publish.mjs",
+    "read": "node read.mjs",
+    "web": "node serve.mjs",
+    "test": "node test/offline.mjs"
+  },
+  "dependencies": {
+    "@taperelay/client": "0.1.0-test.132",
+    "@tapestore/client": "0.1.0-test.132"
+  }
+}
