@@ -1,0 +1,17 @@
+{
+  "name": "taperelay-video-share",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Upload a video to TapeRelay encrypted, get a share link, and stream it in any browser with verified, in-page decryption.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "upload": "node --env-file-if-exists=.env upload.mjs",
+    "player": "node serve.mjs",
+    "test": "node test/offline.mjs"
+  },
+  "dependencies": {
+    "@taperelay/client": "0.1.0-test.132"
+  }
+}

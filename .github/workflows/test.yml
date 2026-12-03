@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        example: [notify-bot, pointer-status]
+        example: [notify-bot, pointer-status, video-share]
     defaults:
       run:
         working-directory: ${{ matrix.example }}
