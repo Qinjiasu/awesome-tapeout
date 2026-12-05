@@ -14,6 +14,7 @@ Runnable examples, ready-to-use tools and known pitfalls, in one place.
 - [Apps](#apps)
 - [Tools and gateways](#tools-and-gateways)
 - [Examples and tutorials](#examples-and-tutorials)
+- [AI skills](#ai-skills)
 - [Pitfalls](#pitfalls)
 - [Roadmap](#roadmap)
 
@@ -48,6 +49,11 @@ Legend: 🟢 tested on X Layer mainnet · 🔑 needs a circuit / developer key �
 - [pointer-status](examples/pointer-status) - Signed pointers: a fixed address with updatable content, verified against the circuit's holder by the reader. Good for status pages, release manifests and metadata catalogs. by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
 - [video-share](examples/video-share) - Upload a video encrypted, get a share link that streams with seeking in any browser; embeddable player included. by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
 
+## AI skills
+
+- [tapeout](skills/) - An ecosystem skill for Claude, ChatGPT and other Agent Skills tools: recommends the right project or example for a goal, shows how to install and adapt it, and falls back to the SDK with known pitfalls in mind. by [@spongemochi](https://x.com/spongemochi)
+- [tapeapi](https://github.com/BruceLanLan/tapeapi/blob/main/SKILL.md) - TapeAPI's own skill for calling signed `.tape` services safely. by [@BruceBlue](https://x.com/BruceBlue)
+
 ## Pitfalls
 
 - **Doubled key prefix**: keys copied from the console already start with `trk1_`; don't add it again in `.env`.
@@ -57,7 +63,7 @@ Legend: 🟢 tested on X Layer mainnet · 🔑 needs a circuit / developer key �
 
 ## Roadmap
 
-- [ ] An AI skill for TapeRelay, so Claude, ChatGPT and others can build TapeRelay apps directly
+- [x] An AI skill for the TapeOut ecosystem ([skills/tapeout](skills/))
 - [ ] Examples in more languages (native Python, Go, Rust)
 - [ ] Scenario tutorials: drive, chat, video site, on-chain alerts
 

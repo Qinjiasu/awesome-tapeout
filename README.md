@@ -14,6 +14,7 @@
 - [应用](#应用)
 - [工具与网关](#工具与网关)
 - [示例与教程](#示例与教程)
+- [AI Skill](#ai-skill)
 - [踩坑记录](#踩坑记录)
 - [路线图](#路线图)
 
@@ -48,6 +49,11 @@
 - [pointer-status](examples/pointer-status) - 签名指针：地址不变、内容可更新的页面，读者在本机核对持有人签名。适合状态页、版本清单、元数据目录。by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
 - [video-share](examples/video-share) - 视频加密上传，得到一条分享链接，任何浏览器打开边下边播、可拖动；附可嵌入的播放页。by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
 
+## AI Skill
+
+- [tapeout](skills/) - 给 Claude、ChatGPT 等用的生态技能包：按需求推荐现成项目和示例、教怎么装怎么改，没有现成的再按 SDK 写，并避开已知的坑。by [@spongemochi](https://x.com/spongemochi)
+- [tapeapi](https://github.com/BruceLanLan/tapeapi/blob/main/SKILL.md) - TapeAPI 自带的技能：安全地调用 `.tape` 名字背后的签名服务。by [@BruceBlue](https://x.com/BruceBlue)
+
 ## 踩坑记录
 
 - **开发者密钥前缀写重**：控制台复制的密钥本身以 `trk1_` 开头，写进 `.env` 时不要再加一次，否则 SDK 会报「密钥写法不对」。
@@ -57,7 +63,7 @@
 
 ## 路线图
 
-- [ ] TapeRelay 的 AI Skill：让 Claude、ChatGPT 等直接会写 TapeRelay 应用
+- [x] TapeOut 生态 AI Skill（[skills/tapeout](skills/)）
 - [ ] 更多语言的示例（Python 原生 SDK、Go、Rust）
 - [ ] 按场景整理的教程：网盘、聊天、视频站、链上通知
 
