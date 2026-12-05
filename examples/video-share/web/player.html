@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>TapeRelay 视频播放 · Video</title>
+<script type="importmap">
+{
+  "imports": {
+    "@taperelay/client": "/node_modules/@taperelay/client/src/taperelay.mjs",
+    "@noble/hashes/": "/node_modules/@noble/hashes/",
+    "@noble/curves/": "/node_modules/@noble/curves/",
+    "@noble/ciphers/": "/node_modules/@noble/ciphers/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/web/player.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>▶ TapeRelay Video</h1>
+    <p class="sub">边下边播，每块数据都在你的浏览器里核对、解密；节点只存着密文。<br>Streams as it downloads. Every chunk is verified and decrypted in your browser.</p>
+  </header>
+  <form id="open" hidden>
+    <input id="link" placeholder="粘贴分享链接 / paste a share link" autocomplete="off" required>
+    <button>打开 / Open</button>
+  </form>
+  <div id="player"></div>
+</main>
+<script type="module">
+import { mountPlayer, parseShareLink } from '@taperelay/client';
+
+const target = document.getElementById('player');
+const form = document.getElementById('open');
+
+// 分享链接的格式是 /f/<电路>/<信封>#k=<钥匙>；钥匙在 # 后面，不会发给任何服务器
+// Links look like /f/<circuit>/<envelope>#k=<key>; the key stays after #, never sent to a server
+if (location.pathname.startsWith('/f/') && location.hash) {
+  const p = mountPlayer(target, { link: location.href }, { layout: 'cards', copyLink: true });
+  addEventListener('pagehide', () => p.close());
+} else {
+  form.hidden = false;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    try {
+      const { circuit, envelope } = parseShareLink(document.getElementById('link').value.trim());
+      const hash = new URL(document.getElementById('link').value.trim()).hash;
+      location.assign(`/f/${circuit}/${envelope}${hash}`);       // 在本页播放 / play it here
+    } catch (err) {
+      form.querySelector('.err')?.remove();
+      form.insertAdjacentHTML('beforeend', '<p class="err"></p>');
+      form.querySelector('.err').textContent = `✗ ${err.message}`;
+    }
+  });
+}
+</script>
+</body>
+</html>

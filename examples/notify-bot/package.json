@@ -1,0 +1,19 @@
+{
+  "name": "taperelay-notify-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Watch X Layer contract events and push end-to-end encrypted notices over TapeRelay's free messaging layer. No circuit, no gas.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "whoami": "node --env-file-if-exists=.env bot.mjs whoami",
+    "send": "node --env-file-if-exists=.env bot.mjs send",
+    "watch": "node --env-file-if-exists=.env bot.mjs watch",
+    "listen": "node --env-file-if-exists=.env listen.mjs",
+    "test": "node test/offline.mjs"
+  },
+  "dependencies": {
+    "@taperelay/client": "0.1.0-test.132"
+  }
+}

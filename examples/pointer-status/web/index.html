@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapeRelay 指针状态页 · Pointer Status</title>
+<script type="importmap">
+{
+  "imports": {
+    "@taperelay/client": "/node_modules/@taperelay/client/src/taperelay.mjs",
+    "@noble/hashes/": "/node_modules/@noble/hashes/",
+    "@noble/curves/": "/node_modules/@noble/curves/",
+    "@noble/ciphers/": "/node_modules/@noble/ciphers/"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --fg:#e8eaf0; --mute:#8b92a5; --ok:#3ecf8e; --warn:#f5a524; --bad:#f2555a; --line:#272b36; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f6f7f9; --card:#fff; --fg:#14161b; --mute:#5d6475; --line:#e3e6ec; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--mute); margin:0 0 20px; font-size:13px; }
+  form { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  input { flex:1 1 140px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); font:inherit; }
+  button { padding:9px 18px; border:0; border-radius:8px; background:var(--fg); color:var(--bg); font:inherit; font-weight:600; cursor:pointer; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  .meta { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; font-size:13px; }
+  .meta dt { color:var(--mute); } .meta dd { margin:0; word-break:break-all; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  .ok { background:color-mix(in srgb,var(--ok) 18%,transparent); color:var(--ok); }
+  .warn { background:color-mix(in srgb,var(--warn) 18%,transparent); color:var(--warn); }
+  .bad { color:var(--bad); }
+  pre { white-space:pre-wrap; word-break:break-word; margin:0; font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  iframe { width:100%; min-height:420px; border:0; border-radius:8px; background:#fff; }
+  img { max-width:100%; border-radius:8px; }
+  .mute { color:var(--mute); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📌 TapeRelay 指针状态页</h1>
+  <p class="sub">地址不变、内容可更新。签名在你的浏览器里核对，节点改不了也藏不住新版本。<br>Fixed address, updatable content — verified in your browser.</p>
+
+  <form id="f">
+    <input id="c" placeholder="电路 / circuit，例如 1.2.0" required>
+    <input id="n" placeholder="名字 / name" value="status" required>
+    <button>读取 / Read</button>
+  </form>
+
+  <div id="out"></div>
+</main>
+
+<script type="module">
+import { readLatest } from '/lib/latest.mjs';
+
+const $ = (id) => document.getElementById(id);
+const out = $('out');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const q = new URLSearchParams(location.search);
+if (q.get('c')) $('c').value = q.get('c');
+if (q.get('n')) $('n').value = q.get('n');
+
+function render(r) {
+  const t = r.manifest.contentType;
+  let body;
+  if (t.startsWith('text/html')) {
+    body = document.createElement('iframe');
+    body.sandbox = '';                                        // 不跑脚本、不碰本页 / no scripts, isolated
+    body.srcdoc = new TextDecoder().decode(r.bytes);
+  } else if (t.startsWith('image/') && t !== 'image/svg+xml') {
+    body = document.createElement('img');
+    body.src = URL.createObjectURL(new Blob([r.bytes], { type: t }));
+  } else if (t.startsWith('text/') || t.startsWith('application/json')) {
+    body = document.createElement('pre');
+    body.textContent = new TextDecoder().decode(r.bytes);
+  } else {
+    body = document.createElement('a');
+    body.href = URL.createObjectURL(new Blob([r.bytes], { type: t }));
+    body.download = r.manifest.name || 'download';
+    body.textContent = `下载 / Download ${r.manifest.name} (${r.manifest.size} bytes)`;
+  }
+  const signed = r.signedBy === 'holder' ? '持有人钱包 / holder wallet' : '持有人授权的密钥 / holder-authorized key';
+  out.innerHTML = `
+    <div class="card"><dl class="meta">
+      <dt>状态</dt><dd><span class="badge ok">✓ 已核对 / verified</span>${r.marks.map((m) => ` <span class="badge warn">${esc(m)}</span>`).join('')}</dd>
+      <dt>版本</dt><dd>${r.pointer.version} · ${esc(new Date(r.pointer.createdAt * 1000).toLocaleString())}</dd>
+      <dt>签名</dt><dd>${signed}</dd>
+      <dt>文件</dt><dd>${esc(r.manifest.name)} · ${esc(t)} · ${r.manifest.size} bytes</dd>
+      <dt>清单</dt><dd>${r.manifestHash}</dd>
+      <dt>节点</dt><dd>${r.servers.map(esc).join(', ')}${r.behind.length ? ` <span class="mute">（落后 / behind: ${r.behind.map(esc).join(', ')}）</span>` : ''}</dd>
+    </dl></div>
+    <div class="card" id="content"></div>`;
+  $('content').append(body);
+}
+
+async function load() {
+  const circuit = $('c').value.trim(), name = $('n').value.trim();
+  history.replaceState(null, '', `?c=${encodeURIComponent(circuit)}&n=${encodeURIComponent(name)}`);
+  out.innerHTML = '<p class="mute">读链、问节点、核对中… / resolving…</p>';
+  try { render(await readLatest({ circuit, name })); }
+  catch (e) { out.innerHTML = `<div class="card bad">✗ ${esc(e.message ?? e)}</div>`; }
+}
+$('f').addEventListener('submit', (e) => { e.preventDefault(); load(); });
+if (q.get('c')) load();
+</script>
+</body>
+</html>
