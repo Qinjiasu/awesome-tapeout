@@ -26,6 +26,9 @@
 - [控制台](https://taperelay.com/console/) - 创建电路、生成开发者密钥。
 - [`@taperelay/client`](https://www.npmjs.com/package/@taperelay/client) - 官方客户端 SDK：上传、下载、加密、消息、指针、播放器。
 - [`@tapestore/client`](https://www.npmjs.com/package/@tapestore/client) - 官方存储封装：一行上传，多节点副本与修复。
+- [TapeOut Protocol](https://github.com/TapeOutProtocol) - TapeOut 官方 GitHub 组织（TapeOut Labs）。
+  - [TapeKit](https://github.com/TapeOutProtocol/TapeKit) - 开源浏览器引擎：从链上读取网站数据，逐字节核对链上的 SHA-256，不靠 DNS 和服务器打开网站。
+- [TapeOut Community Foundation](https://github.com/TapeOut-Foundation) - TapeOut 社区基金会的 GitHub 组织。
 - [TapeKit / DeWEB](https://tapekit.org/) - 把网站发布到链上容器。
 - [网盘 Demo](https://test.taperelay.com) · [聊天 Demo](https://1388-2-265.tapekit.org) - 官方演示站。
 

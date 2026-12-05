@@ -26,6 +26,9 @@ Legend: 🟢 tested on X Layer mainnet · 🔑 needs a circuit / developer key �
 - [Console](https://taperelay.com/console/) - Create a circuit and developer keys.
 - [`@taperelay/client`](https://www.npmjs.com/package/@taperelay/client) - Official SDK: upload, download, encryption, messaging, pointers, player.
 - [`@tapestore/client`](https://www.npmjs.com/package/@tapestore/client) - Official storage wrapper: one-line upload, multi-node replicas and repair.
+- [TapeOut Protocol](https://github.com/TapeOutProtocol) - The official TapeOut GitHub organization (TapeOut Labs).
+  - [TapeKit](https://github.com/TapeOutProtocol/TapeKit) - Open-source browser engine: reads website data from chain, checks every byte against on-chain SHA-256, and opens the site without DNS or servers.
+- [TapeOut Community Foundation](https://github.com/TapeOut-Foundation) - The TapeOut community foundation's GitHub organization.
 - [TapeKit / DeWEB](https://tapekit.org/) - Publish websites to on-chain containers.
 - [Drive demo](https://test.taperelay.com) · [Chat demo](https://1388-2-265.tapekit.org) - Official demos.
 
