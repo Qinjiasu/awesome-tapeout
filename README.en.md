@@ -28,7 +28,7 @@ Legend: 🟢 tested on X Layer mainnet · 🔑 needs a circuit / developer key �
 - [`@tapestore/client`](https://www.npmjs.com/package/@tapestore/client) - Official storage wrapper: one-line upload, multi-node replicas and repair.
 - [TapeOut Protocol](https://github.com/TapeOutProtocol) - The official TapeOut GitHub organization (TapeOut Labs).
   - [TapeKit](https://github.com/TapeOutProtocol/TapeKit) - Open-source browser engine: reads website data from chain, checks every byte against on-chain SHA-256, and opens the site without DNS or servers.
-- [TapeOut Community Foundation](https://github.com/TapeOut-Foundation) - The TapeOut community foundation's GitHub organization.
+- [TapeOut Community Foundation](https://github.com/TapeOut-Foundation) - The TapeOut community foundation's GitHub organization. X: [@TapeOutCF](https://x.com/TapeOutCF)
 - [TapeKit / DeWEB](https://tapekit.org/) - Publish websites to on-chain containers.
 - [Drive demo](https://test.taperelay.com) · [Chat demo](https://1388-2-265.tapekit.org) - Official demos.
 
@@ -38,6 +38,7 @@ Legend: 🟢 tested on X Layer mainnet · 🔑 needs a circuit / developer key �
 
 ## Tools and gateways
 
+- [TapeAPI](https://github.com/BruceLanLan/tapeapi) - The signed API layer for TapeOut: resolve the service behind a `.tape` name, call it, and verify on your own machine that the answer was signed by that service; includes an SDK, an MCP signing proxy, an AI provider sidecar and a [playground](https://tapeapi.fun/playground/). Runs on BNB Chain mainnet. by [@BruceBlue](https://x.com/BruceBlue)
 - [Spool](https://github.com/miracle352/spool) - S3-compatible gateway: point the AWS CLI, rclone, restic or any AWS SDK at it and files are stored on TapeRelay. Free test keys and a web console. [spoolhq.xyz](https://spoolhq.xyz) · by [@ThePythonBoy352](https://x.com/ThePythonBoy352) 🟢
 
 ## Examples and tutorials

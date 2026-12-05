@@ -10,8 +10,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 3 --accept 200,206,429 --exclude '^https://(x|twitter)\.com' --exclude '^https://www\.npmjs\.com' --exclude-path examples/*/node_modules './**/*.md'
+          args: --no-progress --max-retries 3 --accept 200,206,429 --exclude '^https://(x|twitter)\.com' --exclude '^https://www\.npmjs\.com' --exclude '^https://spoolhq\.xyz' --exclude-path examples/*/node_modules './**/*.md'
           fail: true

@@ -28,7 +28,7 @@
 - [`@tapestore/client`](https://www.npmjs.com/package/@tapestore/client) - 官方存储封装：一行上传，多节点副本与修复。
 - [TapeOut Protocol](https://github.com/TapeOutProtocol) - TapeOut 官方 GitHub 组织（TapeOut Labs）。
   - [TapeKit](https://github.com/TapeOutProtocol/TapeKit) - 开源浏览器引擎：从链上读取网站数据，逐字节核对链上的 SHA-256，不靠 DNS 和服务器打开网站。
-- [TapeOut Community Foundation](https://github.com/TapeOut-Foundation) - TapeOut 社区基金会的 GitHub 组织。
+- [TapeOut Community Foundation](https://github.com/TapeOut-Foundation) - TapeOut 社区基金会的 GitHub 组织。X：[@TapeOutCF](https://x.com/TapeOutCF)
 - [TapeKit / DeWEB](https://tapekit.org/) - 把网站发布到链上容器。
 - [网盘 Demo](https://test.taperelay.com) · [聊天 Demo](https://1388-2-265.tapekit.org) - 官方演示站。
 
@@ -38,6 +38,7 @@
 
 ## 工具与网关
 
+- [TapeAPI](https://github.com/BruceLanLan/tapeapi) - TapeOut 的签名 API 层：从链上读出 `.tape` 名字背后的服务并调用，在本机核对回答确实由该服务签名；含 SDK、MCP 签名代理、AI 服务旁路和[在线调试台](https://tapeapi.fun/playground/)。运行在 BNB Chain 主网。by [@BruceBlue](https://x.com/BruceBlue)
 - [Spool](https://github.com/miracle352/spool) - S3 兼容网关：AWS CLI、rclone、restic、各语言 AWS SDK 改一个地址，就能把文件存进 TapeRelay。带免费测试密钥和在线控制台。[spoolhq.xyz](https://spoolhq.xyz) · by [@ThePythonBoy352](https://x.com/ThePythonBoy352) 🟢
 
 ## 示例与教程
