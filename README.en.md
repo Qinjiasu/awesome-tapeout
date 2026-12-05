@@ -38,11 +38,11 @@ Legend: 🟢 tested on X Layer mainnet · 🔑 needs a circuit / developer key �
 
 ## Tools and gateways
 
-- [Spool](https://github.com/miracle352/spool) - S3-compatible gateway: point the AWS CLI, rclone, restic or any AWS SDK at it and files are stored on TapeRelay. Free test keys and a web console. [spoolhq.xyz](https://spoolhq.xyz) · by miracle352 🟢
+- [Spool](https://github.com/miracle352/spool) - S3-compatible gateway: point the AWS CLI, rclone, restic or any AWS SDK at it and files are stored on TapeRelay. Free test keys and a web console. [spoolhq.xyz](https://spoolhq.xyz) · by [@ThePythonBoy352](https://x.com/ThePythonBoy352) 🟢
 
 ## Examples and tutorials
 
-- [taperelay-quickstart](https://github.com/miracle352/spool/tree/main/examples/taperelay-quickstart) - Use TapeRelay from the AWS CLI, rclone, restic, Python and JavaScript, each script checking its own result; plus the shared-chunk delete pitfall and its fix. by miracle352 🟢
+- [taperelay-quickstart](https://github.com/miracle352/spool/tree/main/examples/taperelay-quickstart) - Use TapeRelay from the AWS CLI, rclone, restic, Python and JavaScript, each script checking its own result; plus the shared-chunk delete pitfall and its fix. by [@ThePythonBoy352](https://x.com/ThePythonBoy352) 🟢
 - [notify-bot](examples/notify-bot) - Watch X Layer contract events and push end-to-end encrypted notices over the free messaging layer. No circuit, wallet or gas. by [@spongemochi](https://x.com/spongemochi) 🟢 🆓
 - [pointer-status](examples/pointer-status) - Signed pointers: a fixed address with updatable content, verified against the circuit's holder by the reader. Good for status pages, release manifests and metadata catalogs. by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
 - [video-share](examples/video-share) - Upload a video encrypted, get a share link that streams with seeking in any browser; embeddable player included. by [@spongemochi](https://x.com/spongemochi) 🟢 🔑

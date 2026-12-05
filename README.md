@@ -38,11 +38,11 @@
 
 ## 工具与网关
 
-- [Spool](https://github.com/miracle352/spool) - S3 兼容网关：AWS CLI、rclone、restic、各语言 AWS SDK 改一个地址，就能把文件存进 TapeRelay。带免费测试密钥和在线控制台。[spoolhq.xyz](https://spoolhq.xyz) · by miracle352 🟢
+- [Spool](https://github.com/miracle352/spool) - S3 兼容网关：AWS CLI、rclone、restic、各语言 AWS SDK 改一个地址，就能把文件存进 TapeRelay。带免费测试密钥和在线控制台。[spoolhq.xyz](https://spoolhq.xyz) · by [@ThePythonBoy352](https://x.com/ThePythonBoy352) 🟢
 
 ## 示例与教程
 
-- [taperelay-quickstart](https://github.com/miracle352/spool/tree/main/examples/taperelay-quickstart) - 用 AWS CLI、rclone、restic、Python、JavaScript 读写 TapeRelay，每个脚本都会自己核对结果；附「共享块删除」踩坑与修复。by miracle352 🟢
+- [taperelay-quickstart](https://github.com/miracle352/spool/tree/main/examples/taperelay-quickstart) - 用 AWS CLI、rclone、restic、Python、JavaScript 读写 TapeRelay，每个脚本都会自己核对结果；附「共享块删除」踩坑与修复。by [@ThePythonBoy352](https://x.com/ThePythonBoy352) 🟢
 - [notify-bot](examples/notify-bot) - 盯住 X Layer 合约事件，用免费消息层推送端到端加密通知。不要电路、钱包和 gas。by [@spongemochi](https://x.com/spongemochi) 🟢 🆓
 - [pointer-status](examples/pointer-status) - 签名指针：地址不变、内容可更新的页面，读者在本机核对持有人签名。适合状态页、版本清单、元数据目录。by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
 - [video-share](examples/video-share) - 视频加密上传，得到一条分享链接，任何浏览器打开边下边播、可拖动；附可嵌入的播放页。by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
