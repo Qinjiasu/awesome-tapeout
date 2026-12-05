@@ -20,7 +20,7 @@ the SDK with known pitfalls in mind.
 
 ## 安装 / Install
 
-先把 `skills/tapeout` 文件夹打成 zip（或在 [Releases](../../../releases) 下载 `tapeout.skill`）。
+先把 `skills/tapeout` 文件夹打成 zip（或在 [Releases](https://github.com/spongemochi/awesome-tapeout/releases) 下载 `tapeout.skill`）。
 Zip the `skills/tapeout` folder (or download `tapeout.skill` from Releases).
 
 - **Claude（网页 / 桌面）**：设置里的 Skills 页面，上传压缩包。Upload the zip on the Skills page in Settings.
