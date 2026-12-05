@@ -1,0 +1,72 @@
+# Awesome TapeOut [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+[简体中文](README.md) · English
+
+> A curated list of open-source projects, examples, tools and tutorials for the TapeOut ecosystem (TapeRelay · DeWEB · X Layer).
+
+Runnable examples, ready-to-use tools and known pitfalls, in one place.
+
+**Inclusion bar**: open source, runs, explains how to use it. Want to add yours? See [CONTRIBUTING](CONTRIBUTING.md) and open a PR.
+
+## Contents
+
+- [Official](#official)
+- [Apps](#apps)
+- [Tools and gateways](#tools-and-gateways)
+- [Examples and tutorials](#examples-and-tutorials)
+- [Pitfalls](#pitfalls)
+- [Roadmap](#roadmap)
+
+Legend: 🟢 tested on X Layer mainnet · 🔑 needs a circuit / developer key · 🆓 no circuit, free
+
+## Official
+
+- [TapeRelay](https://taperelay.com) - A decentralized file and message network with client-side verification.
+- [Developer guide](https://taperelay.com/developers) - Quick start, official examples and the AI development handbook.
+- [Console](https://taperelay.com/console/) - Create a circuit and developer keys.
+- [`@taperelay/client`](https://www.npmjs.com/package/@taperelay/client) - Official SDK: upload, download, encryption, messaging, pointers, player.
+- [`@tapestore/client`](https://www.npmjs.com/package/@tapestore/client) - Official storage wrapper: one-line upload, multi-node replicas and repair.
+- [TapeKit / DeWEB](https://tapekit.org/) - Publish websites to on-chain containers.
+- [Drive demo](https://test.taperelay.com) · [Chat demo](https://1388-2-265.tapekit.org) - Official demos.
+
+## Apps
+
+- [OpenYouTape](https://github.com/xiaozhanyangx/OpenYouTape) - Open-source decentralized film site: library and videos on TapeRelay, viewer page publishable to DeWEB, no sign-up or wallet to watch. [Live](https://1-2-416.tapekit.org/) · by [@xiaozhanyangx](https://x.com/xiaozhanyangx) 🟢 🔑
+
+## Tools and gateways
+
+- [Spool](https://github.com/miracle352/spool) - S3-compatible gateway: point the AWS CLI, rclone, restic or any AWS SDK at it and files are stored on TapeRelay. Free test keys and a web console. [spoolhq.xyz](https://spoolhq.xyz) · by miracle352 🟢
+
+## Examples and tutorials
+
+- [taperelay-quickstart](https://github.com/miracle352/spool/tree/main/examples/taperelay-quickstart) - Use TapeRelay from the AWS CLI, rclone, restic, Python and JavaScript, each script checking its own result; plus the shared-chunk delete pitfall and its fix. by miracle352 🟢
+- [notify-bot](examples/notify-bot) - Watch X Layer contract events and push end-to-end encrypted notices over the free messaging layer. No circuit, wallet or gas. by [@spongemochi](https://x.com/spongemochi) 🟢 🆓
+- [pointer-status](examples/pointer-status) - Signed pointers: a fixed address with updatable content, verified against the circuit's holder by the reader. Good for status pages, release manifests and metadata catalogs. by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
+- [video-share](examples/video-share) - Upload a video encrypted, get a share link that streams with seeking in any browser; embeddable player included. by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
+
+## Pitfalls
+
+- **Doubled key prefix**: keys copied from the console already start with `trk1_`; don't add it again in `.env`.
+- **Free-layer addresses need `key:`**: a user identity is `key:0x…@host:port`.
+- **Deleting one file can lose another's data**: identical 1 MiB chunks are stored once per container. When calling `store.remove(manifest, { keep })`, list every file you still use in `keep`; with `keep: []`, files sharing those chunks disappear when retention ends. See [taperelay-quickstart](https://github.com/miracle352/spool/tree/main/examples/taperelay-quickstart).
+- **The SDK changes during the test period**: listed projects note the SDK version they were tested with.
+
+## Roadmap
+
+- [ ] An AI skill for TapeRelay, so Claude, ChatGPT and others can build TapeRelay apps directly
+- [ ] Examples in more languages (native Python, Go, Rust)
+- [ ] Scenario tutorials: drive, chat, video site, on-chain alerts
+
+## Running the examples
+
+```bash
+git clone https://github.com/spongemochi/awesome-tapeout.git
+cd awesome-tapeout/examples/notify-bot      # or pointer-status, video-share
+npm install && npm test                      # offline self-test
+```
+
+Node.js ≥ 22.12. Then follow each example's README.
+
+## License
+
+The list and the code under `examples/` are [MIT](LICENSE). Listed external projects keep their own licenses.

@@ -1,5 +1,8 @@
 # TapeRelay Community Examples
 
+> 本目录是 [awesome-tapeout](../README.md) 的一部分。原仓库 `taperelay-community-examples` 已迁移到这里。
+> Part of [awesome-tapeout](../README.md); moved here from `taperelay-community-examples`.
+
 开源、能运行、方便复用的 [TapeRelay](https://taperelay.com) 示例。每个示例都是独立的小项目：`npm install`、`npm test`（离线自测）、照着 README 跑。
 
 Open-source, runnable, reusable examples for [TapeRelay](https://taperelay.com). Each folder is a standalone project with an offline self-test.

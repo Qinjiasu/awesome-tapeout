@@ -1,14 +1,19 @@
-name: offline tests
-on: [push, pull_request]
+name: examples
+on:
+  push:
+    paths: ['examples/**', '.github/workflows/examples.yml']
+  pull_request:
+    paths: ['examples/**', '.github/workflows/examples.yml']
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         example: [notify-bot, pointer-status, video-share]
     defaults:
       run:
-        working-directory: ${{ matrix.example }}
+        working-directory: examples/${{ matrix.example }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
