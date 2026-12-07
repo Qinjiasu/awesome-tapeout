@@ -49,6 +49,7 @@
 - [notify-bot](examples/notify-bot) - 盯住 X Layer 合约事件，用免费消息层推送端到端加密通知。不要电路、钱包和 gas。by [@spongemochi](https://x.com/spongemochi) 🟢 🆓
 - [pointer-status](examples/pointer-status) - 签名指针：地址不变、内容可更新的页面，读者在本机核对持有人签名。适合状态页、版本清单、元数据目录。by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
 - [video-share](examples/video-share) - 视频加密上传，得到一条分享链接，任何浏览器打开边下边播、可拖动；附可嵌入的播放页。by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
+- [approval-guard](https://github.com/Qinjiasu/tape-sentinel/tree/main/examples/approval-guard) - 盯住一个钱包的 ERC-20 授权：本地额度账本 + 无限额度/大额授权的端到端加密告警，撤销即从账本消失。不要电路、钱包和 gas。by [@Qgg1688](https://x.com/Qgg1688) 🟢 🆓
 
 ## AI Skill
 

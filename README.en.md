@@ -49,6 +49,7 @@ Legend: 🟢 tested on X Layer mainnet · 🔑 needs a circuit / developer key �
 - [notify-bot](examples/notify-bot) - Watch X Layer contract events and push end-to-end encrypted notices over the free messaging layer. No circuit, wallet or gas. by [@spongemochi](https://x.com/spongemochi) 🟢 🆓
 - [pointer-status](examples/pointer-status) - Signed pointers: a fixed address with updatable content, verified against the circuit's holder by the reader. Good for status pages, release manifests and metadata catalogs. by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
 - [video-share](examples/video-share) - Upload a video encrypted, get a share link that streams with seeking in any browser; embeddable player included. by [@spongemochi](https://x.com/spongemochi) 🟢 🔑
+- [approval-guard](https://github.com/Qinjiasu/tape-sentinel/tree/main/examples/approval-guard) - Watch one wallet's ERC-20 approvals: a local allowance ledger plus end-to-end encrypted alerts for unlimited or oversized allowances; a revoked allowance leaves the ledger. No circuit, wallet or gas. by [@Qgg1688](https://x.com/Qgg1688) 🟢 🆓
 
 ## AI skills
 
