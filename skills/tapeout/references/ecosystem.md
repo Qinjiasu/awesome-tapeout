@@ -9,6 +9,7 @@ command fails, read the project's current README, which wins over this file.
 - [Spool](#spool): S3 gateway, backups with existing tools
 - [TapeKit](#tapekit): on-chain website kernel and gateway
 - [TapeAPI](#tapeapi): signed API and MCP services behind `.tape` names
+- [tapetape-bot](#tapetape-bot): bots for the TapeTape messenger, and the Bot Store
 - [Official demos and SDKs](#official)
 
 ## OpenYouTape
@@ -111,6 +112,35 @@ git clone https://github.com/BruceLanLan/tapeapi.git && cd tapeapi && npm ci --n
 Its README's first example resolves `11.1013.tape` and calls `bnbUsd`, printing the price and `true` when the
 signature verifies; no wallet or key needed. The `@tapeapi/*` packages are not on npm yet, so run from the checkout.
 MCP clients (Claude, Cursor) can add `https://api.tapeapi.fun/mcp` as a connector.
+
+## tapetape-bot
+
+https://github.com/spongemochi/tapetape-bot-sdk · MIT · npm `tapetape-bot` · free messaging layer (no circuit, no gas)
+
+An SDK for bots that live inside the TapeTape encrypted messenger. The bot prints an invite link; a user opens it in
+TapeTape, the bot becomes their friend, and they chat with it. The bot sees the user's wallet address (the TapeTape
+identity address) but can never move funds. Finished bots can be listed in the TapeTape Bot Store
+(https://tapetape-bots.pages.dev) through the "submit a bot" issue form in the SDK repo.
+
+Pick it when the user wants notifications, alerts, a chat interface to a service, or anything users should reach from
+their chat list. Prefer it over notify-bot when users should be able to talk back.
+
+```bash
+npm init -y && npm pkg set type=module && npm install tapetape-bot
+```
+
+```js
+import { createBot } from 'tapetape-bot';
+const bot = await createBot({ name: '你好示例', dataDir: '.data/hello' });
+bot.onFriend((to) => bot.sendText(to, '你好！'));
+bot.onText((msg) => msg.reply(`收到：${msg.text}`));   // msg.text, msg.from, msg.wallet
+console.log(bot.inviteLink);
+await bot.start();
+```
+
+Keep it running with pm2. One bot identity (`dataDir`) must run in exactly one place. Rules for the store: never ask
+for seed phrases or private keys, never custody funds (trading bots send a signing link instead), state what the bot
+can see and cannot do. Names: plain words, three or four characters, saying what the bot does.
 
 ## Official
 

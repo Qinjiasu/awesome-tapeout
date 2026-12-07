@@ -41,6 +41,7 @@
 
 - [TapeAPI](https://github.com/BruceLanLan/tapeapi) - TapeOut 的签名 API 层：从链上读出 `.tape` 名字背后的服务并调用，在本机核对回答确实由该服务签名；含 SDK、MCP 签名代理、AI 服务旁路和[在线调试台](https://tapeapi.fun/playground/)。运行在 BNB Chain 主网。by [@BruceBlue](https://x.com/BruceBlue)
 - [Spool](https://github.com/miracle352/spool) - S3 兼容网关：AWS CLI、rclone、restic、各语言 AWS SDK 改一个地址，就能把文件存进 TapeRelay。带免费测试密钥和在线控制台。[spoolhq.xyz](https://spoolhq.xyz) · by [@ThePythonBoy352](https://x.com/ThePythonBoy352) 🟢
+- [tapetape-bot](https://github.com/spongemochi/tapetape-bot-sdk) - 给 TapeTape 加密聊天写 bot 的开源 SDK（`npm install tapetape-bot`）：用户点邀请链接加 bot 为好友，在聊天里和它对话；十几行代码就能写一个，写好可以申请上架 Bot 商城。走免费消息层，不要电路和 gas。by [@spongemochi](https://x.com/spongemochi) 🟢 🆓
 
 ## 示例与教程
 
